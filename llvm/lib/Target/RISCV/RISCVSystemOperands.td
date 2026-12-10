@@ -80,6 +80,7 @@ def SysRegFCSR   : SysReg<"fcsr", 0x003>;
 def : SysReg<"vstart", 0x008>;
 def : SysReg<"vxsat", 0x009>;
 def SysRegVXRM : SysReg<"vxrm", 0x00A>;
+def : SysReg<"vnlcr", 0x00E>;
 def : SysReg<"vcsr", 0x00F>;
 def SysRegVL : SysReg<"vl", 0xC20>;
 def : SysReg<"vtype", 0xC21>;
