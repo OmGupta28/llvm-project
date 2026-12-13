@@ -9,5 +9,10 @@ let Predicates = [HasVInstructions] in {
 
         // has encoding conflict with VQDOTU_VV when recompiling llvm
         //def VCPACK_VV : VALUVV<0b101000, OPMVV, "vcpack.vv">;
+
+        // vdsmul
+        def VDSMUL_VV : VALUVV<0b111001, OPMVV, "vdsmul.vv">;
+        // the scalar is in the vector register vs1[0] for vdsmul.vs
+        def VDSMUL_VS : VALUVV<0b111001, OPMVX, "vdsmul.vs">; 
     }
 }
