@@ -16,3 +16,38 @@ let Predicates = [HasVInstructions] in {
         def VDSMUL_VS : VALUVV<0b111001, OPMVX, "vdsmul.vs">; 
     }
 }
+
+// having fixed the has side effects value as these instrs will never have an output reg 
+// they will write to an internal register
+
+class ZvwInitV<bits<6> funct6, string mnemonic>
+    :RVInstV<funct6, 0, OPIVV, (outs), (ins VR:$vs2, VMaskOp:$vm), mnemonic, "$vs2$vm">{
+        let vd             = 0;
+        let hasSideEffects = 1;
+        let mayLoad        = 0;
+        let mayStore       = 0;
+    }
+
+class ZvwInitS<bits<6> funct6, string mnemonic>
+    :RVInstVX<funct6, OPIVX, (outs), (ins GPR:$rs1, VMaskOp:$vm), mnemonic, "$rs1$vm">{
+        let vd             = 0;
+        let vs2            = 0;
+        let hasSideEffects = 1;
+        let mayLoad        = 0;
+        let mayStore       = 0;
+    }
+
+class ZvwInitI<bits<6> funct6, string mnemonic>
+    :RVInstIVI<funct6, (outs), (ins uimm5:$imm, VMaskOp:$vm), mnemonic, "$imm$vm">{
+        let vd             = 0;
+        let vs2            = 0;
+        let hasSideEffects = 1;
+        let mayLoad        = 0;
+        let mayStore       = 0;
+    }
+
+let Predicates = [HasVInstructions] in {
+  def VDSMACINI_V : ZvwInitV<0b010101, "vdsmacini.v">;
+  def VDSMACINI_S : ZvwInitS<0b010101, "vdsmacini.s">;
+  def VDSMACINI_I : ZvwInitI<0b010101, "vdsmacini.i">;
+}
