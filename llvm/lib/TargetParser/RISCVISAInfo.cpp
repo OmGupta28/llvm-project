@@ -799,6 +799,9 @@ Error RISCVISAInfo::checkDependency() {
       return getIncompatibleError("zclsd", "zcf");
   }
 
+  if (Exts.count("zvw") && Exts.count("zvqdotq"))
+    return getIncompatibleError("zvw", "zvqdotq");
+
   if (XLen != 32 && Exts.count("zilsd") != 0)
     return getError("'zilsd' is only supported for 'rv32'");
 

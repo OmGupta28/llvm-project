@@ -694,6 +694,7 @@ static constexpr DecoderListEntry DecoderList32[]{
     {DecoderTableXVentana32,
      {RISCV::FeatureVendorXVentanaCondOps},
      "XVentanaCondOps"},
+    {DecoderTableZvw32,{RISCV::FeatureStdExtZvw},"Experimental Zvw instructions"},
     {DecoderTableXTHead32, XTHeadGroup, "T-Head extensions"},
     {DecoderTableXSfvector32, XSfVectorGroup, "SiFive vector extensions"},
     {DecoderTableXSfsystem32, XSfSystemGroup, "SiFive system extensions"},

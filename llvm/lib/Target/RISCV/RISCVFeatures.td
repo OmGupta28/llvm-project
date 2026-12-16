@@ -744,6 +744,15 @@ def HasStdExtZvfbfminOrZvfofp8min
                          "'Zvfbfmin' (Vector BF16 Converts) or "
                          "'Zvfofp8min' (Vector OFP8 Converts)">;
 
+//experimental version 0.0
+def FeatureStdExtZvw
+    : RISCVExperimentalExtension<0, 0,
+        "Wireless vector extension", [FeatureStdExtV]>;
+def HasStdExtZvw
+    : Predicate<"Subtarget->hasStdExtZvw()">,
+      AssemblerPredicate<(all_of FeatureStdExtZvw),
+                         "'Zvw' (Wireless vector extension)">;
+
 // Vector Cryptography and Bitmanip Extensions
 
 def FeatureStdExtZvkb
